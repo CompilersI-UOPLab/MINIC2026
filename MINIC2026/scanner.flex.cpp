@@ -400,7 +400,12 @@ static const flex_int16_t yy_chk[5] =
 #define YY_MORE_ADJ 0
 #define YY_RESTORE_YY_MORE_OFFSET
 #line 1 "scanner.l"
-#line 403 "scanner.flex.cpp"
+#line 4 "scanner.l"
+#include "scanner.hpp"
+#undef YY_DECL
+#define YY_DECL int Scanner::yylex(MINIC2026::Parser::semantic_type* value)
+#line 407 "scanner.flex.cpp"
+#line 408 "scanner.flex.cpp"
 
 #define INITIAL 0
 
@@ -529,13 +534,13 @@ YY_DECL
 		}
 
 	{
-#line 6 "scanner.l"
+#line 10 "scanner.l"
 
 
 
 
 
-#line 538 "scanner.flex.cpp"
+#line 543 "scanner.flex.cpp"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -594,10 +599,10 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 11 "scanner.l"
+#line 15 "scanner.l"
 YY_FATAL_ERROR( "flex scanner jammed" );
 	YY_BREAK
-#line 600 "scanner.flex.cpp"
+#line 605 "scanner.flex.cpp"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -1560,5 +1565,5 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 11 "scanner.l"
+#line 15 "scanner.l"
 

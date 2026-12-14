@@ -36,6 +36,18 @@
 
 
 
+// First part of user prologue.
+#line 6 "parser.y"
+
+#include "scanner.hpp"
+#include <iostream>
+
+static int yylex(MINIC2026::Parser::semantic_type* value, Scanner& scanner) {
+return scanner.yylex(value);
+}
+
+
+#line 51 "parser.tab.cpp"
 
 
 #include "parser.tab.h"
@@ -114,16 +126,17 @@
 
 #line 3 "parser.y"
 namespace MINIC2026 {
-#line 118 "parser.tab.cpp"
+#line 130 "parser.tab.cpp"
 
   /// Build a parser object.
-  Parser::Parser ()
+  Parser::Parser (Scanner& scanner_yyarg)
 #if YYDEBUG
     : yydebug_ (false),
-      yycdebug_ (&std::cerr)
+      yycdebug_ (&std::cerr),
 #else
-
+    :
 #endif
+      scanner (scanner_yyarg)
   {}
 
   Parser::~Parser ()
@@ -479,7 +492,7 @@ namespace MINIC2026 {
         try
 #endif // YY_EXCEPTIONS
           {
-            yyla.kind_ = yytranslate_ (yylex (&yyla.value));
+            yyla.kind_ = yytranslate_ (yylex (&yyla.value, scanner));
           }
 #if YY_EXCEPTIONS
         catch (const syntax_error& yyexc)
@@ -568,7 +581,7 @@ namespace MINIC2026 {
           switch (yyn)
             {
 
-#line 572 "parser.tab.cpp"
+#line 585 "parser.tab.cpp"
 
             default:
               break;
@@ -832,7 +845,7 @@ namespace MINIC2026 {
   const signed char
   Parser::yyrline_[] =
   {
-       0,    12,    12
+       0,    23,    23
   };
 
   void
@@ -911,6 +924,11 @@ namespace MINIC2026 {
 
 #line 3 "parser.y"
 } // MINIC2026
-#line 915 "parser.tab.cpp"
+#line 928 "parser.tab.cpp"
 
-#line 15 "parser.y"
+#line 26 "parser.y"
+
+
+void MINIC2026::Parser::error(const std::string& message) {
+std::cerr << "ERROR: " << message << '\n';
+}

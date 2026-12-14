@@ -44,6 +44,12 @@
 
 #ifndef YY_YY_PARSER_TAB_H_INCLUDED
 # define YY_YY_PARSER_TAB_H_INCLUDED
+// "%code requires" blocks.
+#line 15 "parser.y"
+
+class Scanner;
+
+#line 53 "parser.tab.h"
 
 
 # include <cstdlib> // std::abort
@@ -179,7 +185,7 @@
 
 #line 3 "parser.y"
 namespace MINIC2026 {
-#line 183 "parser.tab.h"
+#line 189 "parser.tab.h"
 
 
 
@@ -380,7 +386,7 @@ namespace MINIC2026 {
     {};
 
     /// Build a parser object.
-    Parser ();
+    Parser (Scanner& scanner_yyarg);
     virtual ~Parser ();
 
 #if 201103L <= YY_CPLUSPLUS
@@ -736,13 +742,15 @@ namespace MINIC2026 {
     };
 
 
+    // User arguments.
+    Scanner& scanner;
 
   };
 
 
 #line 3 "parser.y"
 } // MINIC2026
-#line 746 "parser.tab.h"
+#line 754 "parser.tab.h"
 
 
 
