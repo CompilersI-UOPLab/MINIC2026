@@ -151,11 +151,14 @@
     <ClCompile Include="parser.tab.cpp" />
     <ClCompile Include="scanner.flex.cpp" />
     <ClCompile Include="scanner_support.cpp" />
+    <ClCompile Include="tree.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\..\..\..\..\..\..\..\FlexBison\FlexLexer.h" />
+    <ClInclude Include="NodeTypes.h" />
     <ClInclude Include="parser.tab.h" />
     <ClInclude Include="scanner.hpp" />
+    <ClInclude Include="tree.hpp" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="test.txt" />
