@@ -17,10 +17,20 @@ class Scanner;
 }
 
 %start translation_unit
-
+%token NUMBER
+%left '+'
 %%
 
-translation_unit:;
+translation_unit: expr ';' { std::cout << "Result: " << $1 << '\n'; }
+				| translation_unit expr ';' { std::cout << "Result: " << $2 << '\n'; } 
+				 ;
+
+expr : NUMBER		 { $$ = $1; }	 
+	 | expr '+' expr { $$ = $1 + $3; } 
+	 ;
+	 
+	 
+	
 
 
 %%

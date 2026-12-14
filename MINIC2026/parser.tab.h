@@ -229,7 +229,8 @@ namespace MINIC2026 {
         YYEMPTY = -2,
     YYEOF = 0,                     // "end of file"
     YYerror = 256,                 // error
-    YYUNDEF = 257                  // "invalid token"
+    YYUNDEF = 257,                 // "invalid token"
+    NUMBER = 258                   // NUMBER
       };
       /// Backward compatibility alias (Bison 3.6).
       typedef token_kind_type yytokentype;
@@ -246,13 +247,17 @@ namespace MINIC2026 {
     {
       enum symbol_kind_type
       {
-        YYNTOKENS = 3, ///< Number of tokens.
+        YYNTOKENS = 6, ///< Number of tokens.
         S_YYEMPTY = -2,
         S_YYEOF = 0,                             // "end of file"
         S_YYerror = 1,                           // error
         S_YYUNDEF = 2,                           // "invalid token"
-        S_YYACCEPT = 3,                          // $accept
-        S_translation_unit = 4                   // translation_unit
+        S_NUMBER = 3,                            // NUMBER
+        S_4_ = 4,                                // '+'
+        S_5_ = 5,                                // ';'
+        S_YYACCEPT = 6,                          // $accept
+        S_translation_unit = 7,                  // translation_unit
+        S_expr = 8                               // expr
       };
     };
 
@@ -736,9 +741,9 @@ namespace MINIC2026 {
     /// Constants.
     enum
     {
-      yylast_ = 0,     ///< Last index in yytable_.
-      yynnts_ = 2,  ///< Number of nonterminal symbols.
-      yyfinal_ = 2 ///< Termination state number.
+      yylast_ = 10,     ///< Last index in yytable_.
+      yynnts_ = 3,  ///< Number of nonterminal symbols.
+      yyfinal_ = 4 ///< Termination state number.
     };
 
 
@@ -750,7 +755,7 @@ namespace MINIC2026 {
 
 #line 3 "parser.y"
 } // MINIC2026
-#line 754 "parser.tab.h"
+#line 759 "parser.tab.h"
 
 
 

@@ -9,7 +9,11 @@
 
 %%
 
-
-
+";"  { return ';';}
+"+"  { return '+';}
+[1-9][0-9]* { 
+				*value = atoi(yytext);
+				return MINIC2026::Parser::token::NUMBER;} 
+[ \t\n]  { /* ignore whitespace */ }
 
 %%

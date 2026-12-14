@@ -2,9 +2,9 @@
 #include <fstream>
 #include <iostream>
 int main() {
-	std::ifstream input("main.txt");
+	std::ifstream input("test.txt");
 	if (!input) {
-		std::cerr << "ERROR: cannot open main.txt\n";
+		std::cerr << "ERROR: cannot open test.txt\n";
 		return 1;
 	}
 	Scanner scanner(input);

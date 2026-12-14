@@ -580,8 +580,32 @@ namespace MINIC2026 {
         {
           switch (yyn)
             {
+  case 2: // translation_unit: expr ';'
+#line 24 "parser.y"
+                           { std::cout << "Result: " << yystack_[1].value << '\n'; }
+#line 587 "parser.tab.cpp"
+    break;
 
-#line 585 "parser.tab.cpp"
+  case 3: // translation_unit: translation_unit expr ';'
+#line 25 "parser.y"
+                                                            { std::cout << "Result: " << yystack_[1].value << '\n'; }
+#line 593 "parser.tab.cpp"
+    break;
+
+  case 4: // expr: NUMBER
+#line 28 "parser.y"
+                         { yylhs.value = yystack_[0].value; }
+#line 599 "parser.tab.cpp"
+    break;
+
+  case 5: // expr: expr '+' expr
+#line 29 "parser.y"
+                         { yylhs.value = yystack_[2].value + yystack_[0].value; }
+#line 605 "parser.tab.cpp"
+    break;
+
+
+#line 609 "parser.tab.cpp"
 
             default:
               break;
@@ -770,62 +794,64 @@ namespace MINIC2026 {
 
 
 
-  const signed char Parser::yypact_ninf_ = -1;
+  const signed char Parser::yypact_ninf_ = -3;
 
   const signed char Parser::yytable_ninf_ = -1;
 
   const signed char
   Parser::yypact_[] =
   {
-      -1,     0,    -1
+       0,    -3,     2,     3,    -3,     5,     0,    -3,    -3,    -3
   };
 
   const signed char
   Parser::yydefact_[] =
   {
-       2,     0,     1
+       0,     4,     0,     0,     1,     0,     0,     2,     3,     5
   };
 
   const signed char
   Parser::yypgoto_[] =
   {
-      -1,    -1
+      -3,    -3,    -2
   };
 
   const signed char
   Parser::yydefgoto_[] =
   {
-       0,     1
+       0,     2,     3
   };
 
   const signed char
   Parser::yytable_[] =
   {
-       2
+       5,     0,     4,     1,     9,     1,     0,     6,     7,     6,
+       8
   };
 
   const signed char
   Parser::yycheck_[] =
   {
-       0
+       2,    -1,     0,     3,     6,     3,    -1,     4,     5,     4,
+       5
   };
 
   const signed char
   Parser::yystos_[] =
   {
-       0,     4,     0
+       0,     3,     7,     8,     0,     8,     4,     5,     5,     8
   };
 
   const signed char
   Parser::yyr1_[] =
   {
-       0,     3,     4
+       0,     6,     7,     7,     8,     8
   };
 
   const signed char
   Parser::yyr2_[] =
   {
-       0,     2,     0
+       0,     2,     2,     3,     1,     3
   };
 
 
@@ -835,8 +861,8 @@ namespace MINIC2026 {
   const char*
   const Parser::yytname_[] =
   {
-  "\"end of file\"", "error", "\"invalid token\"", "$accept",
-  "translation_unit", YY_NULLPTR
+  "\"end of file\"", "error", "\"invalid token\"", "NUMBER", "'+'", "';'",
+  "$accept", "translation_unit", "expr", YY_NULLPTR
   };
 #endif
 
@@ -845,7 +871,7 @@ namespace MINIC2026 {
   const signed char
   Parser::yyrline_[] =
   {
-       0,    23,    23
+       0,    24,    24,    25,    28,    29
   };
 
   void
@@ -888,6 +914,8 @@ namespace MINIC2026 {
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
+       2,     2,     2,     4,     2,     2,     2,     2,     2,     2,
+       2,     2,     2,     2,     2,     2,     2,     2,     2,     5,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
@@ -907,12 +935,10 @@ namespace MINIC2026 {
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
-       2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
-       2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
-       2,     2,     2,     2,     2,     2,     1,     2
+       2,     2,     2,     2,     2,     2,     1,     2,     3
     };
     // Last valid token kind.
-    const int code_max = 257;
+    const int code_max = 258;
 
     if (t <= 0)
       return symbol_kind::S_YYEOF;
@@ -924,9 +950,9 @@ namespace MINIC2026 {
 
 #line 3 "parser.y"
 } // MINIC2026
-#line 928 "parser.tab.cpp"
+#line 954 "parser.tab.cpp"
 
-#line 26 "parser.y"
+#line 36 "parser.y"
 
 
 void MINIC2026::Parser::error(const std::string& message) {
