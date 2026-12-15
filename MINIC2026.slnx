@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="MINIC2026/MINIC2026.vcxproj" />
+  <Project Path="MINIC2026/MINIC2026.vcxproj" Id="fbc62152-6e92-4129-82e8-52c11653381b" />
 </Solution>
